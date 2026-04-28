@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BACKLOG EXPRESS — WEEKLY GRIND TRACKER</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Cinzel+Decorative:wght@700&family=Orbitron:wght@400;700;900&family=Special+Elite&family=Rajdhani:wght@300;600;700&family=UnifrakturMaguntia&family=Exo+2:wght@100;400;800&family=Playfair+Display:wght@400;900&family=VT323&family=Audiowide&family=Press+Start+2P&family=Josefin+Sans:wght@100;700&family=Abril+Fatface&family=Chakra+Petch:wght@300;700&family=Black+Han+Sans&family=Syncopate:wght@400;700&family=Major+Mono+Display&family=Encode+Sans+Condensed:wght@100;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES — ALL 20 THEMES
+   ============================================================ */
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a28;
+  --accent: #00f5ff;
+  --accent2: #ff00aa;
+  --accent3: #aaff00;
+  --text: #e0e0ff;
+  --text2: #8888aa;
+  --danger: #ff3355;
+  --warn: #ffaa00;
+  --success: #00ff88;
+  --border: #2a2a44;
+  --glow: 0 0 20px var(--accent);
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-clock: 'Share Tech Mono', monospace;
+  --radius: 8px;
+}
+
+/* THEME DEFINITIONS */
+[data-theme="cyberpunk"] {
+  --bg: #020010; --surface: #0d0020; --surface2: #1a003a;
+  --accent: #ff00ff; --accent2: #00ffff; --accent3: #ffff00;
+  --text: #ff99ff; --text2: #aa44aa; --border: #330033;
+  --font-display: 'Orbitron', monospace; --font-body: 'Rajdhani', sans-serif; --font-clock: 'Share Tech Mono', monospace;
+}
+[data-theme="sakura"] {
+  --bg: #1a0a0e; --surface: #2d1520; --surface2: #3d1f2d;
+  --accent: #ff6b9d; --accent2: #ffb3cc; --accent3: #ff3366;
+  --text: #ffdde8; --text2: #cc8899; --border: #4d2233;
+  --font-display: 'Cinzel Decorative', serif; --font-body: 'Exo 2', sans-serif; --font-clock: 'Abril Fatface', serif;
+}
+[data-theme="neon-hospital"] {
+  --bg: #001a0d; --surface: #002210; --surface2: #003318;
+  --accent: #00ff88; --accent2: #ffffff; --accent3: #ff4444;
+  --text: #ccffe8; --text2: #66aa88; --border: #004422;
+  --font-display: 'Josefin Sans', sans-serif; --font-body: 'Encode Sans Condensed', sans-serif; --font-clock: 'VT323', monospace;
+}
+[data-theme="deep-ocean"] {
+  --bg: #000d1a; --surface: #001830; --surface2: #002244;
+  --accent: #0099ff; --accent2: #00ccff; --accent3: #ff6600;
+  --text: #cce6ff; --text2: #5599bb; --border: #003366;
+  --font-display: 'Syncopate', sans-serif; --font-body: 'Chakra Petch', sans-serif; --font-clock: 'Major+Mono+Display', monospace;
+}
+[data-theme="lava-core"] {
+  --bg: #0f0000; --surface: #1a0500; --surface2: #2d0a00;
+  --accent: #ff4400; --accent2: #ffaa00; --accent3: #ffffff;
+  --text: #ffd4c2; --text2: #aa5533; --border: #440f00;
+  --font-display: 'Bebas Neue', sans-serif; --font-body: 'Rajdhani', sans-serif; --font-clock: 'Audiowide', sans-serif;
+}
+[data-theme="arctic"] {
+  --bg: #e8f0f5; --surface: #f0f5fa; --surface2: #ffffff;
+  --accent: #0066aa; --accent2: #0099cc; --accent3: #ff4400;
+  --text: #001833; --text2: #5577aa; --border: #bbccdd;
+  --font-display: 'Josefin Sans', sans-serif; --font-body: 'Encode Sans Condensed', sans-serif; --font-clock: 'Syncopate', sans-serif;
+}
+[data-theme="vaporwave"] {
+  --bg: #0d001a; --surface: #1a0033; --surface2: #2d0055;
+  --accent: #ff71ce; --accent2: #01cdfe; --accent3: #05ffa1;
+  --text: #ffcff4; --text2: #aa66cc; --border: #3d0066;
+  --font-display: 'Audiowide', sans-serif; --font-body: 'Exo 2', sans-serif; --font-clock: 'VT323', monospace;
+}
+[data-theme="dark-academia"] {
+  --bg: #0d0a05; --surface: #1a1508; --surface2: #2a2010;
+  --accent: #c8a96e; --accent2: #e8d5aa; --accent3: #8b4513;
+  --text: #e8dcc8; --text2: #8a7050; --border: #3a2d18;
+  --font-display: 'Cinzel Decorative', serif; --font-body: 'Playfair Display', serif; --font-clock: 'Special Elite', cursive;
+}
+[data-theme="matrix"] {
+  --bg: #000500; --surface: #000a00; --surface2: #001200;
+  --accent: #00ff41; --accent2: #00cc33; --accent3: #ffffff;
+  --text: #00ff41; --text2: #006622; --border: #003300;
+  --font-display: 'Share Tech Mono', monospace; --font-body: 'Share Tech Mono', monospace; --font-clock: 'Share Tech Mono', monospace;
+}
+[data-theme="gold-luxury"] {
+  --bg: #08060f; --surface: #120f1c; --surface2: #1e1830;
+  --accent: #d4af37; --accent2: #f5d76e; --accent3: #c0392b;
+  --text: #f5e6c8; --text2: #9a8060; --border: #2a2040;
+  --font-display: 'Cinzel Decorative', serif; --font-body: 'Playfair Display', serif; --font-clock: 'Abril Fatface', serif;
+}
+[data-theme="brutalist"] {
+  --bg: #f5f0e8; --surface: #ede8df; --surface2: #ffffff;
+  --accent: #000000; --accent2: #ff0000; --accent3: #0000ff;
+  --text: #000000; --text2: #333333; --border: #000000;
+  --font-display: 'Bebas Neue', sans-serif; --font-body: 'Encode Sans Condensed', sans-serif; --font-clock: 'Permanent Marker', cursive;
+}
+[data-theme="retrowave"] {
+  --bg: #0a0015; --surface: #12002a; --surface2: #1e003f;
+  --accent: #fc28a8; --accent2: #03edf9; --accent3: #f8fc28;
+  --text: #ffddff; --text2: #9944aa; --border: #300060;
+  --font-display: 'Orbitron', monospace; --font-body: 'Audiowide', sans-serif; --font-clock: 'Press Start 2P', monospace;
+}
+[data-theme="sand-dune"] {
+  --bg: #1a1200; --surface: #2a1e00; --surface2: #3d2d00;
+  --accent: #e8c44a; --accent2: #f5a623; --accent3: #d64400;
+  --text: #ffeebb; --text2: #aa8844; --border: #4d3a00;
+  --font-display: 'Abril Fatface', serif; --font-body: 'Chakra Petch', sans-serif; --font-clock: 'Syncopate', sans-serif;
+}
+[data-theme="frost-punk"] {
+  --bg: #001022; --surface: #001833; --surface2: #002244;
+  --accent: #88ccff; --accent2: #ffffff; --accent3: #ff6644;
+  --text: #ddeeff; --text2: #557799; --border: #003366;
+  --font-display: 'Exo 2', sans-serif; --font-body: 'Rajdhani', sans-serif; --font-clock: 'Chakra Petch', sans-serif;
+}
+[data-theme="poison-ivy"] {
+  --bg: #050f00; --surface: #0a1a00; --surface2: #112800;
+  --accent: #44ff00; --accent2: #88ff44; --accent3: #ffaa00;
+  --text: #ccff99; --text2: #447722; --border: #1a3300;
+  --font-display: 'Black Han Sans', sans-serif; --font-body: 'Exo 2', sans-serif; --font-clock: 'Share Tech Mono', monospace;
+}
+[data-theme="blood-moon"] {
+  --bg: #0f0000; --surface: #1a0500; --surface2: #2a0800;
+  --accent: #cc0000; --accent2: #ff4422; --accent3: #ffcc00;
+  --text: #ffcccc; --text2: #882222; --border: #330000;
+  --font-display: 'UnifrakturMaguntia', cursive; --font-body: 'Cinzel Decorative', serif; --font-clock: 'Abril Fatface', serif;
+}
+[data-theme="electric-mint"] {
+  --bg: #f0fff8; --surface: #e0fff4; --surface2: #ffffff;
+  --accent: #00aa66; --accent2: #0077cc; --accent3: #ff4499;
+  --text: #002211; --text2: #337755; --border: #99ddcc;
+  --font-display: 'Syncopate', sans-serif; --font-body: 'Josefin Sans', sans-serif; --font-clock: 'Major Mono Display', monospace;
+}
+[data-theme="obsidian"] {
+  --bg: #050508; --surface: #0a0a10; --surface2: #141420;
+  --accent: #9944ff; --accent2: #cc88ff; --accent3: #ff44aa;
+  --text: #e8d0ff; --text2: #665588; --border: #2a1a44;
+  --font-display: 'Orbitron', monospace; --font-body: 'Rajdhani', sans-serif; --font-clock: 'Syncopate', sans-serif;
+}
+[data-theme="neon-tokyo"] {
+  --bg: #010108; --surface: #050515; --surface2: #0a0a22;
+  --accent: #ff0055; --accent2: #00ffcc; --accent3: #ffee00;
+  --text: #ffccee; --text2: #773344; --border: #1a0033;
+  --font-display: 'Black Han Sans', sans-serif; --font-body: 'Chakra Petch', sans-serif; --font-clock: 'Orbitron', monospace;
+}
+[data-theme="papyrus"] {
+  --bg: #2a2010; --surface: #3a2e18; --surface2: #4a3c22;
+  --accent: #d4a848; --accent2: #e8cc88; --accent3: #8b2222;
+  --text: #f5e8c8; --text2: #aa8855; --border: #5a4a2a;
+  --font-display: 'UnifrakturMaguntia', cursive; --font-body: 'Special Elite', cursive; --font-clock: 'Special Elite', cursive;
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.5s, color 0.3s;
+}
+
+body::before {
+  content: '';
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(ellipse at 20% 20%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%),
+              radial-gradient(ellipse at 80% 80%, color-mix(in srgb, var(--accent2) 6%, transparent), transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+.app { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 16px; }
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  margin-bottom: 16px; gap: 12px; flex-wrap: wrap;
+}
+
+.logo {
+  font-family: var(--font-display); font-size: clamp(14px, 2vw, 20px);
+  color: var(--accent); letter-spacing: 2px;
+  text-shadow: 0 0 20px var(--accent);
+}
+
+.logo span { color: var(--accent2); }
+
+.top-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.btn {
+  font-family: var(--font-body); font-size: 12px; font-weight: 700;
+  padding: 6px 14px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface2);
+  color: var(--text); cursor: pointer; letter-spacing: 1px;
+  transition: all 0.2s; text-transform: uppercase; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); box-shadow: var(--glow); }
+.btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.btn.danger { border-color: var(--danger); color: var(--danger); }
+.btn.danger:hover { background: var(--danger); color: var(--bg); }
+.btn.success { border-color: var(--success); color: var(--success); }
+.btn.success:hover { background: var(--success); color: var(--bg); }
+
+/* DARK/LIGHT TOGGLE */
+.mode-toggle {
+  width: 52px; height: 26px; background: var(--surface2);
+  border: 1px solid var(--border); border-radius: 13px;
+  cursor: pointer; position: relative; transition: all 0.3s;
+  flex-shrink: 0;
+}
+.mode-toggle::after {
+  content: '☀️'; position: absolute; top: 2px; left: 2px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent); transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center; font-size: 12px;
+  line-height: 20px; text-align: center;
+}
+body.light-mode .mode-toggle::after { left: 28px; content: '🌙'; }
+
+/* THEME PICKER */
+.theme-picker-wrap { position: relative; }
+.theme-grid {
+  display: none; position: absolute; top: 36px; right: 0; z-index: 100;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px; width: 280px;
+  grid-template-columns: repeat(5, 1fr); gap: 6px;
+}
+.theme-grid.open { display: grid; }
+.theme-swatch {
+  width: 44px; height: 44px; border-radius: 6px; cursor: pointer;
+  border: 2px solid transparent; transition: transform 0.15s, border-color 0.15s;
+  position: relative; overflow: hidden;
+}
+.theme-swatch:hover { transform: scale(1.15); border-color: white; }
+.theme-swatch.active { border-color: white; box-shadow: 0 0 10px white; }
+.theme-swatch span { position: absolute; bottom: 0; left: 0; right: 0; font-size: 7px; text-align: center; background: rgba(0,0,0,0.7); color: white; padding: 2px; }
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+@media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+}
+.panel-title {
+  font-family: var(--font-display); font-size: 11px; letter-spacing: 3px;
+  color: var(--accent); margin-bottom: 16px; text-transform: uppercase;
+  display: flex; align-items: center; gap: 8px;
+}
+.panel-title::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--accent); }
+
+/* ============================================================
+   CLOCK DISPLAY
+   ============================================================ */
+.clock-section {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+
+.clock-type-tabs {
+  display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+}
+.tab {
+  font-family: var(--font-body); font-size: 11px; font-weight: 700;
+  padding: 5px 12px; border-radius: 20px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text2); cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+}
+.tab:hover, .tab.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+.clock-display {
+  width: 100%; max-width: 600px; min-height: 160px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
+/* — FLIP CLOCK — */
+.flip-clock {
+  display: flex; gap: 8px; align-items: center;
+}
+.flip-group { display: flex; gap: 4px; }
+.flip-digit {
+  width: 70px; height: 100px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; position: relative; overflow: hidden;
+  font-family: var(--font-display); font-size: 60px; font-weight: 900;
+  color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  text-shadow: 0 0 30px var(--accent);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5), inset 0 -2px 10px rgba(0,0,0,0.3);
+}
+.flip-digit::after {
+  content: ''; position: absolute; top: 50%; left: 0; right: 0;
+  height: 1px; background: var(--border); opacity: 0.8;
+}
+.flip-sep {
+  font-family: var(--font-display); font-size: 60px; color: var(--accent);
+  text-shadow: 0 0 20px var(--accent); animation: blink 1s infinite;
+  line-height: 100px;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.flip-digit.flipping { animation: flipAnim 0.35s ease; }
+@keyframes flipAnim {
+  0%{transform:rotateX(0)} 50%{transform:rotateX(-90deg)} 100%{transform:rotateX(0)}
+}
+
+/* — DIGITAL CLOCK — */
+.digital-clock {
+  font-family: var(--font-clock); font-size: clamp(48px, 10vw, 90px);
+  color: var(--accent); text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+  letter-spacing: 8px; background: var(--surface2);
+  padding: 20px 30px; border-radius: 12px;
+  border: 2px solid var(--accent); position: relative; overflow: hidden;
+}
+.digital-clock::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 50%; background: rgba(255,255,255,0.03); pointer-events: none;
+}
+.digital-sub { font-size: 14px; text-align: center; color: var(--accent2); letter-spacing: 4px; margin-top: 8px; }
+
+/* — ANALOG CLOCK — */
+.analog-wrap {
+  width: 180px; height: 180px; position: relative;
+}
+.analog-wrap svg { width: 100%; height: 100%; }
+
+/* — BINARY CLOCK — */
+.binary-clock {
+  display: flex; flex-direction: column; gap: 8px; align-items: center;
+}
+.binary-row { display: flex; gap: 8px; }
+.binary-bit {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--border);
+  transition: all 0.3s;
+}
+.binary-bit.on {
+  background: var(--accent); border-color: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+.binary-label { font-size: 10px; color: var(--text2); letter-spacing: 2px; }
+
+/* — WORD CLOCK — */
+.word-clock {
+  font-family: var(--font-display); font-size: clamp(13px, 1.8vw, 18px);
+  letter-spacing: 3px; line-height: 2.2; text-align: center;
+  padding: 10px;
+}
+.wc-word { color: var(--text2); transition: all 0.5s; }
+.wc-word.lit { color: var(--accent); text-shadow: 0 0 20px var(--accent); }
+
+/* — MATRIX CLOCK — */
+.matrix-wrap {
+  font-family: 'Share Tech Mono', monospace; font-size: 16px;
+  color: var(--accent); line-height: 1.6; text-align: center;
+  letter-spacing: 2px; min-width: 300px; padding: 10px;
+}
+.matrix-time { font-size: clamp(32px, 6vw, 56px); color: var(--accent); text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent2); letter-spacing: 6px; }
+.matrix-rain { font-size: 11px; color: var(--text2); opacity: 0.6; }
+
+/* ============================================================
+   MAIN TIMER PANEL
+   ============================================================ */
+.timer-big {
+  font-family: var(--font-display); font-size: clamp(42px, 8vw, 72px);
+  font-weight: 900; color: var(--accent); text-shadow: var(--glow);
+  text-align: center; letter-spacing: 4px; margin: 10px 0;
+}
+.timer-label { font-size: 12px; letter-spacing: 3px; color: var(--text2); text-align: center; margin-bottom: 8px; }
+.timer-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+
+/* SESSION PROGRESS */
+.session-bar-wrap { margin: 12px 0; }
+.bar-label { font-size: 11px; color: var(--text2); letter-spacing: 2px; margin-bottom: 4px; display: flex; justify-content: space-between; }
+.bar-track { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.5s ease; position: relative; }
+.bar-fill::after { content: ''; position: absolute; right: 0; top: 0; width: 4px; height: 100%; background: white; border-radius: 2px; animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* 7H MILESTONE */
+.milestone-markers { position: relative; height: 8px; margin-top: 4px; }
+.milestone-mark {
+  position: absolute; width: 2px; height: 12px; top: -2px;
+  background: var(--warn); border-radius: 1px;
+}
+.milestone-mark span { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 8px; color: var(--warn); white-space: nowrap; }
+
+/* ANTI CHEAT WARNING */
+.anti-cheat-warn {
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  border: 1px solid var(--danger); border-radius: var(--radius);
+  padding: 8px 12px; font-size: 12px; color: var(--danger);
+  text-align: center; letter-spacing: 1px; display: none; margin-top: 8px;
+}
+
+/* ============================================================
+   XP / GAMIFICATION
+   ============================================================ */
+.xp-section { margin: 12px 0; }
+.xp-bar-wrap { position: relative; }
+.xp-track { height: 24px; background: var(--surface2); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; position: relative; }
+.xp-fill {
+  height: 100%; border-radius: 12px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.8s ease; position: relative; overflow: hidden;
+}
+.xp-fill::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: rgba(255,255,255,0.3); animation: shimmer 2s infinite; }
+@keyframes shimmer { to { left: 200%; } }
+.xp-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: var(--font-display); font-size: 11px; font-weight: 700; color: var(--bg); z-index: 1; letter-spacing: 1px; white-space: nowrap; }
+
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.stat-card {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px; text-align: center;
+}
+.stat-val { font-family: var(--font-display); font-size: 22px; font-weight: 900; color: var(--accent); }
+.stat-lbl { font-size: 9px; letter-spacing: 2px; color: var(--text2); text-transform: uppercase; margin-top: 2px; }
+
+/* STREAK FIRE */
+.streak-display {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; background: var(--surface2);
+  border-radius: var(--radius); border: 1px solid var(--border);
+  margin: 8px 0;
+}
+.streak-fire { font-size: 24px; }
+.streak-text { font-family: var(--font-display); font-size: 14px; color: var(--warn); }
+.streak-sub { font-size: 10px; color: var(--text2); }
+
+/* NO-LIFE AURA */
+.no-life-aura {
+  display: none; text-align: center; padding: 12px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 2px solid var(--accent); border-radius: var(--radius);
+  animation: auraPulse 2s infinite; margin: 8px 0;
+}
+.no-life-aura.active { display: block; }
+@keyframes auraPulse { 0%,100%{box-shadow: 0 0 20px var(--accent)} 50%{box-shadow: 0 0 50px var(--accent), 0 0 100px var(--accent2)} }
+.no-life-text { font-family: var(--font-display); font-size: 16px; color: var(--accent); letter-spacing: 2px; }
+
+/* ============================================================
+   RIGHT SIDEBAR
+   ============================================================ */
+.sidebar { display: flex; flex-direction: column; gap: 14px; }
+
+/* DAILY LOG */
+.day-row {
+  display: grid; grid-template-columns: 44px auto auto auto;
+  gap: 8px; align-items: center; padding: 8px;
+  background: var(--surface2); border-radius: 6px;
+  border-left: 3px solid var(--border); margin-bottom: 4px;
+  transition: border-color 0.3s;
+}
+.day-row.today { border-left-color: var(--accent); }
+.day-row.done { border-left-color: var(--success); }
+.day-row.fail { border-left-color: var(--danger); }
+.day-name { font-family: var(--font-display); font-size: 10px; color: var(--text2); }
+.day-hours {
+  font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text);
+  width: 60px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 4px; padding: 3px 6px; text-align: center; color: var(--accent);
+}
+.day-pts { font-family: var(--font-display); font-size: 12px; color: var(--accent2); white-space: nowrap; }
+.day-twists { display: flex; gap: 3px; font-size: 12px; }
+
+/* TWIST TOGGLES */
+.twist-panel { display: flex; flex-direction: column; gap: 8px; }
+.twist-row {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  background: var(--surface2); border-radius: var(--radius);
+  border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+}
+.twist-row:hover { border-color: var(--accent); }
+.twist-toggle { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; transition: all 0.2s; }
+.twist-toggle.on { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.twist-name { font-size: 11px; font-weight: 700; flex: 1; letter-spacing: 1px; }
+.twist-effect { font-size: 10px; color: var(--danger); font-weight: 700; }
+
+/* HANDICAP */
+.handicap-input { display: flex; gap: 8px; align-items: center; }
+.input-field {
+  font-family: var(--font-display); background: var(--surface2);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--text); padding: 6px 10px; font-size: 14px;
+  width: 80px; text-align: center;
+}
+.input-field:focus { outline: none; border-color: var(--accent); }
+.handicap-val { font-family: var(--font-display); font-size: 20px; color: var(--danger); font-weight: 900; }
+
+/* ============================================================
+   POMODORO PANEL
+   ============================================================ */
+.pomo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.pomo-mode {
+  padding: 8px; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--radius); cursor: pointer; text-align: center;
+  transition: all 0.2s; font-family: var(--font-body); font-size: 11px; letter-spacing: 1px;
+}
+.pomo-mode:hover, .pomo-mode.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+.pomo-mode .time { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--accent); }
+.pomo-mode .name { font-size: 9px; letter-spacing: 2px; color: var(--text2); }
+
+.pomo-display {
+  text-align: center; padding: 20px 0;
+}
+.pomo-timer { font-family: var(--font-display); font-size: 52px; font-weight: 900; color: var(--accent); text-shadow: var(--glow); letter-spacing: 4px; }
+.pomo-phase { font-size: 12px; letter-spacing: 3px; color: var(--text2); margin-top: 4px; }
+.pomo-count { font-size: 20px; margin-top: 8px; }
+
+.pomo-progress { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); margin: 12px 0; }
+.pomo-prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 3px; transition: width 1s linear; }
+
+.custom-pomo { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.custom-pomo.show { display: grid; }
+.custom-label { font-size: 10px; color: var(--text2); letter-spacing: 2px; margin-bottom: 4px; }
+
+/* ============================================================
+   WEEKLY SUMMARY TABLE
+   ============================================================ */
+.week-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.week-table th {
+  font-family: var(--font-display); font-size: 9px; letter-spacing: 2px;
+  color: var(--accent); padding: 6px 8px; border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.week-table td { padding: 6px 8px; border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+.week-table tr:last-child td { border-bottom: none; }
+.week-table tr.today-row td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.pts-positive { color: var(--success); font-weight: 700; }
+.pts-negative { color: var(--danger); font-weight: 700; }
+
+/* ============================================================
+   EXPORT PANEL
+   ============================================================ */
+.export-box {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px; white-space: pre-wrap;
+  color: var(--text2); max-height: 200px; overflow-y: auto; line-height: 1.6;
+}
+
+/* ============================================================
+   SOUND INDICATOR
+   ============================================================ */
+.sound-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface2);
+  cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.sound-btn:hover { border-color: var(--accent); }
+
+/* ============================================================
+   TAB NAVIGATION (MAIN SECTIONS)
+   ============================================================ */
+.nav-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.nav-tab {
+  font-family: var(--font-display); font-size: 10px; letter-spacing: 2px;
+  padding: 7px 16px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text2); cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+}
+.nav-tab:hover, .nav-tab.active { background: color-mix(in srgb, var(--accent) 15%, transparent); border-color: var(--accent); color: var(--accent); }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ============================================================
+   NOTIFICATIONS / ACHIEVEMENTS
+   ============================================================ */
+.notif {
+  position: fixed; bottom: 20px; right: 20px; z-index: 999;
+  background: var(--surface); border: 1px solid var(--accent);
+  border-radius: var(--radius); padding: 12px 18px; max-width: 300px;
+  font-family: var(--font-body); font-size: 13px; color: var(--text);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 30%, transparent);
+  transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+.notif.show { transform: translateX(0); }
+.notif-title { font-family: var(--font-display); font-size: 11px; color: var(--accent); letter-spacing: 2px; margin-bottom: 4px; }
+
+/* ACHIEVEMENT BADGE */
+.badge-flash {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0);
+  z-index: 1000; background: var(--surface);
+  border: 3px solid var(--accent); border-radius: 20px;
+  padding: 24px 40px; text-align: center;
+  box-shadow: 0 0 80px var(--accent), 0 0 160px color-mix(in srgb, var(--accent) 30%, transparent);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s;
+  opacity: 0;
+}
+.badge-flash.show { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+.badge-icon { font-size: 48px; margin-bottom: 8px; }
+.badge-name { font-family: var(--font-display); font-size: 18px; color: var(--accent); letter-spacing: 3px; }
+.badge-desc { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+/* COMEBACK KING */
+.comeback-card {
+  background: color-mix(in srgb, var(--accent2) 10%, var(--surface2));
+  border: 1px solid var(--accent2); border-radius: var(--radius);
+  padding: 10px 12px; margin: 8px 0;
+}
+.comeback-title { font-family: var(--font-display); font-size: 10px; color: var(--accent2); letter-spacing: 2px; }
+.comeback-val { font-family: var(--font-display); font-size: 24px; color: var(--accent2); font-weight: 900; }
+
+/* ELIMINATION WARNING */
+.elim-warn {
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  border: 2px solid var(--danger); border-radius: var(--radius);
+  padding: 10px; text-align: center; margin: 8px 0; display: none;
+  animation: elimPulse 1.5s infinite;
+}
+.elim-warn.show { display: block; }
+@keyframes elimPulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .stats-row { grid-template-columns: repeat(3, 1fr); }
+  .pomo-grid { grid-template-columns: 1fr 1fr; }
+  .flip-digit { width: 50px; height: 76px; font-size: 44px; }
+}
+
+/* ============================================================
+   SCROLLBAR STYLING
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface2); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.section-sep { height: 1px; background: var(--border); margin: 14px 0; }
+.flex-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tag {
+  font-family: var(--font-display); font-size: 9px; letter-spacing: 1px;
+  padding: 3px 8px; border-radius: 12px;
+  border: 1px solid var(--accent); color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.tag.warn { border-color: var(--warn); color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); }
+.tag.danger { border-color: var(--danger); color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
+
+/* Qualification badge */
+.qual-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 20px;
+  border: 2px solid var(--success); color: var(--success);
+  font-family: var(--font-display); font-size: 11px; letter-spacing: 2px;
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+}
+.qual-badge.pending { border-color: var(--warn); color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); }
+.qual-badge.danger { border-color: var(--danger); color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
+
+  input[id^="dh-"]::-webkit-outer-spin-button,
+  input[id^="dh-"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+</style>
+</head>
+<body data-theme="cyberpunk">
+
+<!-- NOTIFICATION TOAST -->
+<div class="notif" id="notif">
+  <div class="notif-title" id="notif-title">ALERT</div>
+  <div id="notif-msg">Message</div>
+</div>
+
+<!-- ACHIEVEMENT BADGE -->
+<div class="badge-flash" id="badge-flash">
+  <div class="badge-icon" id="badge-icon">🏆</div>
+  <div class="badge-name" id="badge-name">ACHIEVEMENT</div>
+  <div class="badge-desc" id="badge-desc">Description</div>
+</div>
+
+<div class="app">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="logo">BACKLOG <span>EXPRESS</span></div>
+    <div class="top-controls">
+      <div class="sound-btn" id="soundBtn" title="Toggle Sound" onclick="toggleSound()">🔊</div>
+      <div class="mode-toggle" onclick="toggleMode()" title="Light/Dark Mode"></div>
+      <div class="theme-picker-wrap">
+        <button class="btn" onclick="toggleThemePicker()">🎨 THEME</button>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+      <button class="btn success" onclick="exportStats()">📤 EXPORT</button>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+    <!-- LEFT: MAIN PANEL -->
+    <div>
+      <!-- CLOCK SECTION -->
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-title">CLOCK</div>
+        <div class="clock-section">
+          <div class="clock-type-tabs">
+            <button class="tab active" onclick="setClockType('flip')">FLIP</button>
+            <button class="tab" onclick="setClockType('digital')">DIGITAL</button>
+            <button class="tab" onclick="setClockType('analog')">ANALOG</button>
+            <button class="tab" onclick="setClockType('binary')">BINARY</button>
+            <button class="tab" onclick="setClockType('word')">WORD</button>
+            <button class="tab" onclick="setClockType('matrix')">MATRIX</button>
+          </div>
+          <div class="clock-display" id="clockDisplay"></div>
+        </div>
+      </div>
+
+      <!-- NAV TABS -->
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showMainTab('timer')">⏱ TIMER</button>
+        <button class="nav-tab" onclick="showMainTab('pomodoro')">POMODORO</button>
+        <button class="nav-tab" onclick="showMainTab('log')">WEEKLY LOG</button>
+        <button class="nav-tab" onclick="showMainTab('twists')">TWISTS</button>
+        <button class="nav-tab" onclick="showMainTab('export')">EXPORT</button>
+      </div>
+
+      <!-- TIMER TAB -->
+      <div class="tab-content active panel" id="tab-timer">
+        <div class="panel-title">DAILY STUDY TIMER</div>
+
+        <!-- No-Life Aura -->
+        <div class="no-life-aura" id="noLifeAura">
+          <div class="no-life-text">🔥 NO-LIFE MODE ACTIVATED 🔥</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;letter-spacing:2px;">75+ HOURS — YOU ARE UNSTOPPABLE</div>
+        </div>
+
+        <!-- Qualification Status -->
+        <div class="flex-row" style="margin-bottom:12px;">
+          <div class="qual-badge pending" id="qualBadge">⏳ 0h / 60h QUALIFIED</div>
+          <div class="tag" id="streakTag">🔥 0 DAY STREAK</div>
+          <div class="tag" id="dayTag">MON — DAY 1</div>
+        </div>
+
+        <!-- XP Bar -->
+        <div class="xp-section">
+          <div style="font-size:10px;letter-spacing:2px;color:var(--text2);margin-bottom:4px;">WEEKLY XP — QUALIFICATION PROGRESS</div>
+          <div class="xp-bar-wrap">
+            <div class="xp-track">
+              <div class="xp-fill" id="xpFill" style="width:0%"></div>
+              <div class="xp-text" id="xpText">0 / 60h TO QUALIFY</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-sep"></div>
+
+        <!-- Timer Display -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 4px;"><div style="text-align:center;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 24px;"><div style="font-size:9px;letter-spacing:3px;color:var(--text2);margin-bottom:4px;">TODAY TOTAL</div><div id="totalTodayDisplay" style="font-family:var(--font-display);font-size:36px;font-weight:900;color:var(--accent);text-shadow:var(--glow);letter-spacing:3px;">0.00h</div><div style="font-size:9px;letter-spacing:2px;color:var(--text2);margin-top:2px;">RECORDED THIS DAY</div></div></div><div class="timer-label" id="sessionLabel">TODAY'S SESSION — SESSION 1</div>
+        <div class="timer-big" id="timerDisplay">00:00:00</div>
+
+        <!-- Session Bar -->
+        <div class="session-bar-wrap">
+          <div class="bar-label">
+            <span>SESSION PROGRESS</span>
+            <span id="sessionPct">0%</span>
+          </div>
+          <div class="bar-track" style="position:relative;">
+            <div class="bar-fill" id="sessionFill" style="width:0%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text2);margin-top:3px;">
+            <span>0h</span><span style="color:var(--warn)">4h55m MAX</span><span>5h</span>
+          </div>
+        </div>
+
+        <!-- Daily Progress Bar -->
+        <div class="session-bar-wrap">
+          <div class="bar-label">
+            <span>DAILY PROGRESS</span>
+            <span id="dailyPct">0%</span>
+          </div>
+          <div class="bar-track" style="height:16px;position:relative;">
+            <div class="bar-fill" id="dailyFill" style="width:0%;background:var(--accent2)"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text2);margin-top:3px;">
+            <span>0h</span>
+            <span style="color:var(--warn)">7h MIN</span>
+            <span style="color:var(--success)">12h</span>
+            <span>16h+</span>
+          </div>
+        </div>
+
+        <div class="anti-cheat-warn" id="antiCheatWarn">⚠️ SESSION APPROACHING 5H LIMIT — STOP & RESTART AFTER BREAK</div>
+
+        <!-- Controls -->
+        <div class="timer-controls">
+          <button class="btn success" id="startBtn" onclick="startTimer()">▶ START</button>
+          <button class="btn" id="pauseBtn" onclick="pauseTimer()" style="display:none">⏸ PAUSE</button>
+          <button class="btn danger" id="stopBtn" onclick="stopTimer()" style="display:none">⏹ STOP SESSION</button>
+          <button class="btn" onclick="resetDay()">↺ RESET DAY</button>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-val" id="statTodayH">0.0h</div>
+            <div class="stat-lbl">Today</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statTodayPts">0pts</div>
+            <div class="stat-lbl">Points</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statWeekH">0.0h</div>
+            <div class="stat-lbl">Week Total</div>
+          </div>
+        </div>
+
+        <!-- Streak + Comeback -->
+        <div class="streak-display" id="streakDisplay">
+          <div class="streak-fire">🔥</div>
+          <div>
+            <div class="streak-text" id="streakCount">0 DAY STREAK</div>
+            <div class="streak-sub">Consecutive days with 7h+</div>
+          </div>
+        </div>
+
+        <div class="comeback-card" id="comebackCard" style="display:none">
+          <div class="comeback-title">⚡ COMEBACK KING CANDIDATE</div>
+          <div class="comeback-val" id="comebackVal">+0.0h jump</div>
+          <div style="font-size:10px;color:var(--text2)" id="comebackDays"></div>
+        </div>
+
+        <div class="elim-warn" id="elimWarn">
+          ☠️ DANGER: <span id="elimCount">0</span> DAYS BELOW 7H — 3 = ELIMINATED
+        </div>
+
+        <!-- Handicap -->
+        <div class="section-sep"></div>
+        <div class="panel-title">HANDICAP SYSTEM</div>
+        <div style="font-size:11px;color:var(--text2);margin-bottom:8px;">Enter last week's total hours for your starting penalty</div>
+        <div class="handicap-input">
+          <div>
+            <div class="custom-label">LAST WEEK HOURS</div>
+            <input type="number" class="input-field" id="handicapHours" value="0" min="0" max="200" onchange="calcHandicap()">
+          </div>
+          <div style="font-size:30px;color:var(--text2)">→</div>
+          <div>
+            <div class="custom-label">PENALTY</div>
+            <div class="handicap-val" id="handicapVal">0pts</div>
+          </div>
+          <div style="font-size:11px;color:var(--text2);max-width:120px;">80h+ = -15 | 70-80h = -10 | 60-70h = -5</div>
+        </div>
+      </div>
+
+      <!-- POMODORO TAB -->
+      <div class="tab-content panel" id="tab-pomodoro">
+        <div class="panel-title">POMODORO MODE</div>
+        <div class="pomo-grid">
+          <div class="pomo-mode active" data-focus="25" data-break="5" onclick="setPomoMode(this)">
+            <div class="time">25/5</div>
+            <div class="name">🍅 CLASSIC</div>
+          </div>
+          <div class="pomo-mode" data-focus="50" data-break="10" onclick="setPomoMode(this)">
+            <div class="time">50/10</div>
+            <div class="name">💪 DEEP WORK</div>
+          </div>
+          <div class="pomo-mode" data-focus="90" data-break="15" onclick="setPomoMode(this)">
+            <div class="time">90/15</div>
+            <div class="name">🔥 GRINDER</div>
+          </div>
+          <div class="pomo-mode" data-focus="0" data-break="0" onclick="setPomoMode(this)" id="customPomoBtn">
+            <div class="time">⚙️</div>
+            <div class="name">CUSTOM</div>
+          </div>
+        </div>
+        <div class="custom-pomo" id="customPomoFields">
+          <div>
+            <div class="custom-label">FOCUS (MIN)</div>
+            <input type="number" class="input-field" id="customFocus" value="45" min="1" max="120" style="width:100%">
+          </div>
+          <div>
+            <div class="custom-label">BREAK (MIN)</div>
+            <input type="number" class="input-field" id="customBreak" value="10" min="1" max="60" style="width:100%">
+          </div>
+        </div>
+
+        <div class="pomo-display">
+          <div class="pomo-phase" id="pomoPhase">READY TO GRIND</div>
+          <div class="pomo-timer" id="pomoTimer">25:00</div>
+          <div class="pomo-count" id="pomoCount">🍅🍅🍅🍅</div>
+        </div>
+        <div class="pomo-progress">
+          <div class="pomo-prog-fill" id="pomoProgFill" style="width:100%"></div>
+        </div>
+
+        <div style="font-size:11px;color:var(--text2);margin:8px 0;letter-spacing:1px;">Total sessions completed: <span id="pomoSessions" style="color:var(--accent);font-weight:700">0</span></div>
+
+        <div style="background:color-mix(in srgb, var(--warn) 10%, transparent);border:1px solid var(--warn);border-radius:var(--radius);padding:8px;font-size:11px;color:var(--warn);margin-bottom:10px;">
+          ⚠️ ANTI-CHEAT: If daily study ≥12h, total break time must be ≥1h
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn success" id="pomoStartBtn" onclick="startPomo()">▶ START</button>
+          <button class="btn" id="pomoPauseBtn" onclick="pausePomo()" style="display:none">⏸ PAUSE</button>
+          <button class="btn danger" onclick="resetPomo()">↺ RESET</button>
+          <button class="btn" onclick="skipPomo()">⏭ SKIP</button>
+        </div>
+        <div style="font-size:10px;color:var(--text2);margin-top:8px;letter-spacing:1px;">⚡ Pomodoro is independent — track manually with main timer</div>
+      </div>
+
+      <!-- LOG TAB -->
+      <div class="tab-content panel" id="tab-log">
+        <div class="panel-title">WEEKLY LOG</div>
+        <div style="overflow-x:auto">
+          <table class="week-table" id="weekTable">
+            <thead>
+              <tr>
+                <th>DAY</th>
+                <th>HOURS</th>
+                <th>BASE PTS</th>
+                <th>TWISTS</th>
+                <th>TOTAL PTS</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="weekTableBody"></tbody>
+            <tfoot id="weekTableFoot"></tfoot>
+          </table>
+        </div>
+        <div class="section-sep"></div>
+        <div class="flex-row">
+          <div class="qual-badge pending" id="logQualBadge">⏳ NOT YET QUALIFIED</div>
+          <div class="tag" id="logTotalPts">0 POINTS</div>
+          <div class="tag" id="logHandicap">HANDICAP: 0pts</div>
+        </div>
+      </div>
+
+      <!-- TWISTS TAB -->
+      <div class="tab-content panel" id="tab-twists">
+        <div class="panel-title">CHAOTIC TWISTS</div>
+        <div style="font-size:11px;color:var(--text2);margin-bottom:12px;letter-spacing:1px;">Toggle twists that occurred TODAY. They apply to your daily score.</div>
+        <div class="twist-panel" id="twistPanel"></div>
+        <div class="section-sep"></div>
+        <div id="twistSummary" style="font-size:12px;color:var(--text2)"></div>
+      </div>
+
+      <!-- EXPORT TAB -->
+      <div class="tab-content panel" id="tab-export">
+        <div class="panel-title">EXPORT FOR SUBMISSION</div>
+        <div class="export-box" id="exportBox">Click "Generate Export" to create your weekly stats...</div>
+        <div class="flex-row" style="margin-top:12px;">
+          <button class="btn success" onclick="generateExport()">⚙️ GENERATE</button>
+          <button class="btn" onclick="copyExport()">📋 COPY</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- DAILY LOG PANEL -->
+      <div class="panel">
+        <div class="panel-title">DAILY LOG</div>
+        <div id="dailyLogPanel"></div>
+      </div>
+
+      <!-- QUICK STATS -->
+      <div class="panel">
+        <div class="panel-title">CHALLENGE STATUS</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="flex-row">
+            <span style="font-size:11px;color:var(--text2);flex:1">WEEK TOTAL</span>
+            <span style="font-family:var(--font-display);font-size:16px;color:var(--accent)" id="sideWeekH">0.0h</span>
+          </div>
+          <div class="flex-row">
+            <span style="font-size:11px;color:var(--text2);flex:1">TOTAL POINTS</span>
+            <span style="font-family:var(--font-display);font-size:16px;color:var(--accent2)" id="sideTotalPts">0</span>
+          </div>
+          <div class="flex-row">
+            <span style="font-size:11px;color:var(--text2);flex:1">AFTER HANDICAP</span>
+            <span style="font-family:var(--font-display);font-size:16px;color:var(--success)" id="sideNetPts">0</span>
+          </div>
+          <div class="section-sep"></div>
+          <div class="flex-row">
+            <span style="font-size:11px;color:var(--text2);flex:1">FAIL DAYS</span>
+            <span style="font-family:var(--font-display);font-size:16px;color:var(--danger)" id="sideFailDays">0 / 3</span>
+          </div>
+          <div class="flex-row">
+            <span style="font-size:11px;color:var(--text2);flex:1">COMEBACK JUMP</span>
+            <span style="font-family:var(--font-display);font-size:14px;color:var(--accent2)" id="sideComebackJump">—</span>
+          </div>
+          <div class="flex-row">
+            <span style="font-size:11px;color:var(--text2);flex:1">NO-LIFE (75h+)</span>
+            <span style="font-family:var(--font-display);font-size:14px;color:var(--warn)" id="sideNoLife">0 / 75h</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  STATE
+// ============================================================
+const DAYS = ['MON','TUE','WED','THU','FRI','SAT'];
+const THEMES = [
+  {id:'cyberpunk',   label:'Cyber',    bg:'#020010', a:'#ff00ff', b:'#00ffff'},
+  {id:'sakura',      label:'Sakura',   bg:'#1a0a0e', a:'#ff6b9d', b:'#ffb3cc'},
+  {id:'neon-hospital',label:'Hospital',bg:'#001a0d', a:'#00ff88', b:'#ffffff'},
+  {id:'deep-ocean',  label:'Ocean',    bg:'#000d1a', a:'#0099ff', b:'#00ccff'},
+  {id:'lava-core',   label:'Lava',     bg:'#0f0000', a:'#ff4400', b:'#ffaa00'},
+  {id:'arctic',      label:'Arctic',   bg:'#e8f0f5', a:'#0066aa', b:'#0099cc'},
+  {id:'vaporwave',   label:'Vapor',    bg:'#0d001a', a:'#ff71ce', b:'#01cdfe'},
+  {id:'dark-academia',label:'Academia',bg:'#0d0a05', a:'#c8a96e', b:'#e8d5aa'},
+  {id:'matrix',      label:'Matrix',   bg:'#000500', a:'#00ff41', b:'#00cc33'},
+  {id:'gold-luxury', label:'Gold',     bg:'#08060f', a:'#d4af37', b:'#f5d76e'},
+  {id:'brutalist',   label:'Brutal',   bg:'#f5f0e8', a:'#000000', b:'#ff0000'},
+  {id:'retrowave',   label:'Retro',    bg:'#0a0015', a:'#fc28a8', b:'#03edf9'},
+  {id:'sand-dune',   label:'Sand',     bg:'#1a1200', a:'#e8c44a', b:'#f5a623'},
+  {id:'frost-punk',  label:'Frost',    bg:'#001022', a:'#88ccff', b:'#ffffff'},
+  {id:'poison-ivy',  label:'Poison',   bg:'#050f00', a:'#44ff00', b:'#88ff44'},
+  {id:'blood-moon',  label:'Blood',    bg:'#0f0000', a:'#cc0000', b:'#ff4422'},
+  {id:'electric-mint',label:'Mint',    bg:'#f0fff8', a:'#00aa66', b:'#0077cc'},
+  {id:'obsidian',    label:'Obsidian', bg:'#050508', a:'#9944ff', b:'#cc88ff'},
+  {id:'neon-tokyo',  label:'Tokyo',    bg:'#010108', a:'#ff0055', b:'#00ffcc'},
+  {id:'papyrus',     label:'Papyrus',  bg:'#2a2010', a:'#d4af48', b:'#e8cc88'},
+];
+
+let state = {
+  currentDay: 0, // 0=Mon ... 5=Sat
+  days: Array(6).fill(null).map((_,i) => ({
+    hours: 0, manualHours: 0, sessions: 0,
+    ghost: false, flameMonster: false, luckyGrinder: false,
+    comebackKing: false,
+  })),
+  timerRunning: false,
+  timerPaused: false,
+  sessionStart: null,
+  sessionElapsed: 0, // seconds of current session
+  timerInterval: null,
+  clockType: 'flip',
+  clockInterval: null,
+  prevDigits: { h1:'X', h2:'X', m1:'X', m2:'X', s1:'X', s2:'X' },
+  soundEnabled: true,
+  theme: 'cyberpunk',
+  handicapHours: 0,
+  // Pomodoro
+  pomoFocusMin: 25,
+  pomoBreakMin: 5,
+  pomoRunning: false,
+  pomoPaused: false,
+  pomoPhase: 'focus', // 'focus' | 'break'
+  pomoTimeLeft: 25*60,
+  pomoTotalTime: 25*60,
+  pomoSessions: 0,
+  pomoInterval: null,
+  pomoCustom: false,
+};
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('backlogExpress');
+    if (s) {
+      const loaded = JSON.parse(s);
+      state = {...state, ...loaded};
+      state.timerRunning = false;
+      state.timerPaused = false;
+      state.timerInterval = null;
+      state.pomoRunning = false;
+      state.pomoInterval = null;
+    }
+  } catch(e) {}
+}
+function saveState() {
+  const toSave = {...state};
+  delete toSave.timerInterval;
+  delete toSave.clockInterval;
+  delete toSave.pomoInterval;
+  try { localStorage.setItem('backlogExpress', JSON.stringify(toSave)); } catch(e) {}
+}
+
+// ============================================================
+//  POINTS CALCULATION
+// ============================================================
+function getBasePoints(h) {
+  if (h < 7) return 0;
+  if (h < 8) return 8;
+  if (h < 10) return 13;
+  if (h < 12) return 18;
+  if (h < 14) return 23;
+  if (h < 16) return 28;
+  return 30;
+}
+
+function getDayPoints(dayIdx) {
+  const d = state.days[dayIdx];
+  const totalH = d.hours + d.manualHours;
+  let pts = getBasePoints(totalH);
+  if (pts === 0) pts -= 7; // sub-7h penalty
+  if (d.ghost) pts -= 5;
+  if (d.flameMonster) pts -= 3;
+  if (d.comebackKing) pts += 20;
+  if (d.luckyGrinder) pts += 10;
+  return pts;
+}
+
+function getWeekStats() {
+  let totalHours = 0, totalPoints = 0, failDays = 0, streak = 0, currentStreak = 0;
+  let comebackMax = 0, comebackDayA = -1, comebackDayB = -1;
+
+  for (let i = 0; i <= state.currentDay; i++) {
+    const h = state.days[i].hours + state.days[i].manualHours;
+    totalHours += h;
+    totalPoints += getDayPoints(i);
+    if (h > 0 && h < 7) failDays++;
+    if (h >= 7) currentStreak++;
+    else currentStreak = 0;
+    streak = Math.max(streak, currentStreak);
+  }
+
+  // Comeback King
+  for (let i = 1; i <= state.currentDay; i++) {
+    const hA = state.days[i-1].hours + state.days[i-1].manualHours;
+    const hB = state.days[i].hours + state.days[i].manualHours;
+    if (hA >= 7 && hB >= 7) {
+      const jump = hB - hA;
+      if (jump > comebackMax) {
+        comebackMax = jump;
+        comebackDayA = i-1;
+        comebackDayB = i;
+      }
+    }
+  }
+
+  const handicap = getHandicap(state.handicapHours);
+  const noLife = totalHours >= 75;
+
+  return { totalHours, totalPoints, failDays, streak, comebackMax, comebackDayA, comebackDayB, handicap, noLife };
+}
+
+function getHandicap(h) {
+  if (h >= 80) return -15;
+  if (h >= 70) return -10;
+  if (h >= 60) return -5;
+  return 0;
+}
+
+// ============================================================
+//  TIMER
+// ============================================================
+function startTimer() {
+  if (state.timerRunning && !state.timerPaused) return;
+  if (state.timerPaused) {
+    state.timerPaused = false;
+    state.sessionStart = Date.now() - state.sessionElapsed * 1000;
+  } else {
+    state.sessionStart = Date.now();
+    state.sessionElapsed = 0;
+    state.days[state.currentDay].sessions++;
+  }
+  state.timerRunning = true;
+  state.timerInterval = setInterval(tickTimer, 1000);
+  document.getElementById('startBtn').style.display = 'none';
+  document.getElementById('pauseBtn').style.display = '';
+  document.getElementById('stopBtn').style.display = '';
+  playSound('start');
+  saveState();
+}
+
+function pauseTimer() {
+  if (!state.timerRunning) return;
+  clearInterval(state.timerInterval);
+  state.timerPaused = true;
+  state.timerRunning = false;
+  document.getElementById('startBtn').style.display = '';
+  document.getElementById('startBtn').textContent = '▶ RESUME';
+  document.getElementById('pauseBtn').style.display = 'none';
+  saveState();
+}
+
+function stopTimer() {
+  clearInterval(state.timerInterval);
+  state.timerRunning = false;
+  state.timerPaused = false;
+  const addedHours = state.sessionElapsed / 3600;
+  state.days[state.currentDay].hours += addedHours;
+  state.sessionElapsed = 0;
+  document.getElementById('startBtn').style.display = '';
+  document.getElementById('startBtn').textContent = '▶ START';
+  document.getElementById('pauseBtn').style.display = 'none';
+  document.getElementById('stopBtn').style.display = 'none';
+  document.getElementById('timerDisplay').textContent = '00:00:00';
+  document.getElementById('sessionFill').style.width = '0%';
+  playSound('stop');
+  updateUI();
+  saveState();
+  showNotif('SESSION SAVED', `+${hms(addedHours)} added to ${DAYS[state.currentDay]}`);
+}
+
+function resetDay() {
+  if (!confirm('Reset today\'s timer? This won\'t affect saved sessions.')) return;
+  clearInterval(state.timerInterval);
+  state.timerRunning = false;
+  state.timerPaused = false;
+  state.sessionElapsed = 0;
+  document.getElementById('startBtn').style.display = '';
+  document.getElementById('startBtn').textContent = '▶ START';
+  document.getElementById('pauseBtn').style.display = 'none';
+  document.getElementById('stopBtn').style.display = 'none';
+  document.getElementById('timerDisplay').textContent = '00:00:00';
+  saveState();
+  updateUI();
+}
+
+function tickTimer() {
+  state.sessionElapsed = Math.floor((Date.now() - state.sessionStart) / 1000);
+  const h = Math.floor(state.sessionElapsed / 3600);
+  const m = Math.floor((state.sessionElapsed % 3600) / 60);
+  const s = state.sessionElapsed % 60;
+  document.getElementById('timerDisplay').textContent =
+    `${pad(h)}:${pad(m)}:${pad(s)}`;
+
+  const maxSecs = 5 * 3600;
+  const warnSecs = 4 * 3600 + 55 * 60;
+  const pct = Math.min(100, (state.sessionElapsed / maxSecs) * 100);
+  document.getElementById('sessionFill').style.width = pct + '%';
+  document.getElementById('sessionPct').textContent = pct.toFixed(0) + '%';
+
+  const warn = document.getElementById('antiCheatWarn');
+  if (state.sessionElapsed >= warnSecs) {
+    warn.style.display = 'block';
+    if (state.sessionElapsed === warnSecs) playSound('warn');
+  } else warn.style.display = 'none';
+
+  if (state.sessionElapsed >= maxSecs) {
+    stopTimer();
+    showNotif('⚠️ SESSION LIMIT', '5h max reached. Anti-cheat rule: restart after break.');
+  }
+
+  // Update live daily progress
+  const todayH = state.days[state.currentDay].hours + state.days[state.currentDay].manualHours + state.sessionElapsed / 3600;
+  updateDailyBar(todayH);
+  updateSideStats();
+
+  // Milestone alerts
+  const prevH = state.days[state.currentDay].hours + state.days[state.currentDay].manualHours;
+  const totalSecs = (prevH * 3600) + state.sessionElapsed;
+  const sevenHSecs = 7 * 3600;
+  if (totalSecs === sevenHSecs) {
+    playSound('milestone');
+    showBadge('🎯', '7H ACHIEVED!', 'Daily minimum reached — you\'re safe!');
+  }
+}
+
+function hms(h) { const totalS = Math.round(h * 3600); const hh = Math.floor(totalS / 3600); const mm = Math.floor((totalS % 3600) / 60); const ss = totalS % 60; return hh + 'h ' + pad(mm) + 'm ' + pad(ss) + 's'; }
+function hmNoSec(h) { const totalS = Math.round(h * 3600); const hh = Math.floor(totalS / 3600); const mm = Math.floor((totalS % 3600) / 60); return hh + 'h ' + pad(mm) + 'm'; }
+function pad(n) { return String(n).padStart(2,'0'); }
+
+function updateDailyBar(h) {
+  const pct = Math.min(100, (h / 16) * 100);
+  document.getElementById('dailyFill').style.width = pct + '%';
+  document.getElementById('dailyPct').textContent = hms(h);
+  document.getElementById('statTodayH').textContent = hms(h);
+  document.getElementById('statTodayPts').textContent = getBasePoints(h) + 'pts'; const totalEl = document.getElementById('totalTodayDisplay'); if (totalEl) totalEl.textContent = hms(h);
+}
+
+// ============================================================
+//  UI UPDATE
+// ============================================================
+function updateUI() {
+  const stats = getWeekStats();
+  const todayH = state.days[state.currentDay].hours + state.days[state.currentDay].manualHours;
+
+  updateDailyBar(todayH);
+  updateSideStats();
+  renderDailyLog();
+  renderWeekTable();
+  renderTwistPanel();
+  updateXP(stats);
+  updateQualBadge(stats);
+  updateStreakDisplay(stats);
+  updateComebackCard(stats);
+  updateElimWarn(stats);
+  updateNoLife(stats);
+  updateHandicapDisplay();
+
+  document.getElementById('statWeekH').textContent = hmNoSec(stats.totalHours);
+
+  const today = new Date();
+  const dayNames = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  document.getElementById('dayTag').textContent = `${dayNames[today.getDay()]} — DAY ${state.currentDay + 1}`;
+  document.getElementById('sessionLabel').textContent = `${DAYS[state.currentDay]} — SESSION ${state.days[state.currentDay].sessions + 1}`;
+}
+
+function updateSideStats() {
+  const stats = getWeekStats();
+  document.getElementById('sideWeekH').textContent = hmNoSec(stats.totalHours);
+  document.getElementById('sideTotalPts').textContent = stats.totalPoints;
+  document.getElementById('sideNetPts').textContent = stats.totalPoints + stats.handicap;
+  document.getElementById('sideFailDays').textContent = `${stats.failDays} / 3`;
+  document.getElementById('sideNoLife').textContent = `${hmNoSec(stats.totalHours)} / 75h`;
+  if (stats.comebackMax > 0) {
+    document.getElementById('sideComebackJump').textContent = `+${hmNoSec(stats.comebackMax)}`;
+  }
+}
+
+function updateXP(stats) {
+  const pct = Math.min(100, (stats.totalHours / 60) * 100);
+  document.getElementById('xpFill').style.width = pct + '%';
+  document.getElementById('xpText').textContent = `${stats.totalHours.toFixed(1)} / 60h TO QUALIFY`;
+}
+
+function updateQualBadge(stats) {
+  const b = document.getElementById('qualBadge');
+  const lb = document.getElementById('logQualBadge');
+  if (stats.totalHours >= 60) {
+    b.className = 'qual-badge';
+    b.textContent = `✅ QUALIFIED — ${hmNoSec(stats.totalHours)}`;
+    lb.className = 'qual-badge';
+    lb.textContent = '✅ QUALIFIED FOR REWARD';
+  } else {
+    b.className = 'qual-badge pending';
+    b.textContent = `⏳ ${hmNoSec(stats.totalHours)} / 60h QUALIFIED`;
+    lb.className = 'qual-badge pending';
+    lb.textContent = `⏳ ${hmNoSec(stats.totalHours)} / 60h`;
+  }
+}
+
+function updateStreakDisplay(stats) {
+  const fires = '🔥'.repeat(Math.min(stats.streak, 6)) || '—';
+  document.getElementById('streakCount').textContent = `${stats.streak} DAY STREAK`;
+  document.getElementById('streakTag').textContent = `${fires} ${stats.streak} DAY STREAK`;
+}
+
+function updateComebackCard(stats) {
+  const card = document.getElementById('comebackCard');
+  if (stats.comebackMax > 0 && stats.comebackDayA >= 0) {
+    card.style.display = 'block';
+    document.getElementById('comebackVal').textContent = `+${hmNoSec(stats.comebackMax)} jump`;
+    document.getElementById('comebackDays').textContent = `${DAYS[stats.comebackDayA]} → ${DAYS[stats.comebackDayB]}`;
+  } else card.style.display = 'none';
+}
+
+function updateElimWarn(stats) {
+  const el = document.getElementById('elimWarn');
+  document.getElementById('elimCount').textContent = stats.failDays;
+  if (stats.failDays >= 1) {
+    el.classList.add('show');
+    if (stats.failDays >= 3) el.innerHTML = '☠️ ELIMINATED FROM REWARDS — 3 days below 7h';
+  } else el.classList.remove('show');
+}
+
+function updateNoLife(stats) {
+  const aura = document.getElementById('noLifeAura');
+  if (stats.noLife) {
+    aura.classList.add('active');
+    if (!state._noLifeNotified) {
+      state._noLifeNotified = true;
+      showBadge('🔥', 'NO-LIFE MODE!', '75+ hours! You are a legend!');
+    }
+  } else aura.classList.remove('active');
+}
+
+// ============================================================
+//  DAILY LOG PANEL (SIDEBAR)
+// ============================================================
+function renderDailyLog() {
+  const container = document.getElementById('dailyLogPanel');
+  let html = '';
+  for (let i = 0; i < 6; i++) {
+    const h = state.days[i].hours + state.days[i].manualHours;
+    const pts = i <= state.currentDay ? getDayPoints(i) : null;
+    const isCurrent = i === state.currentDay;
+    const cls = isCurrent ? 'today' : (h >= 7 ? 'done' : (h > 0 ? 'fail' : ''));
+    const twists = [];
+    if (state.days[i].ghost) twists.push('👻');
+    if (state.days[i].flameMonster) twists.push('🐲');
+    if (state.days[i].comebackKing) twists.push('⚡');
+    if (state.days[i].luckyGrinder) twists.push('🍀');
+    html += `<div class="day-row ${cls}">
+      <div class="day-name">${DAYS[i]}</div>
+      <div style="display:flex;gap:2px;align-items:center;flex-wrap:wrap">
+        <input type="number" id="dh-h-${i}" value="${Math.floor(h)}" min="0" max="23"
+          style="width:38px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--accent);font-family:var(--font-display);font-size:11px;padding:2px;text-align:center;-moz-appearance:textfield;appearance:textfield"
+          title="Hours" onchange="setManualHMS(${i})"
+          ${i > state.currentDay ? 'disabled' : ''}>
+        <span style="color:var(--text2);font-size:10px">h</span>
+        <input type="number" id="dh-m-${i}" value="${Math.floor((h % 1) * 60)}" min="0" max="59"
+          style="width:34px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--accent);font-family:var(--font-display);font-size:11px;padding:2px;text-align:center;-moz-appearance:textfield;appearance:textfield"
+          title="Minutes" onchange="setManualHMS(${i})"
+          ${i > state.currentDay ? 'disabled' : ''}>
+        <span style="color:var(--text2);font-size:10px">m</span>
+        <input type="number" id="dh-s-${i}" value="${Math.round(((h % 1) * 3600) % 60)}" min="0" max="59"
+          style="width:34px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--accent);font-family:var(--font-display);font-size:11px;padding:2px;text-align:center;-moz-appearance:textfield;appearance:textfield"
+          title="Seconds" onchange="setManualHMS(${i})"
+          ${i > state.currentDay ? 'disabled' : ''}>
+        <span style="color:var(--text2);font-size:10px">s</span>
+      </div>
+      <div class="day-pts ${pts !== null ? (pts > 0 ? 'pts-positive' : 'pts-negative') : ''}">${pts !== null ? pts + 'p' : '—'}</div>
+      <div class="day-twists">${twists.join('')}</div>
+    </div>`;
+  }
+  container.innerHTML = html;
+}
+
+function setManualHMS(dayIdx) {
+  const hEl = document.getElementById('dh-h-' + dayIdx);
+  const mEl = document.getElementById('dh-m-' + dayIdx);
+  const sEl = document.getElementById('dh-s-' + dayIdx);
+  const h = parseInt(hEl?.value) || 0;
+  const m = parseInt(mEl?.value) || 0;
+  const s = parseInt(sEl?.value) || 0;
+  const total = h + m / 60 + s / 3600;
+  state.days[dayIdx].hours = 0;
+  state.days[dayIdx].manualHours = total;
+  saveState();
+  updateUI();
+}
+
+// ============================================================
+//  WEEK TABLE
+// ============================================================
+function renderWeekTable() {
+  const body = document.getElementById('weekTableBody');
+  const foot = document.getElementById('weekTableFoot');
+  let rows = '';
+  let totalPts = 0;
+  const stats = getWeekStats();
+
+  for (let i = 0; i < 6; i++) {
+    const h = state.days[i].hours + state.days[i].manualHours;
+    const base = i <= state.currentDay ? getBasePoints(h) : null;
+    const total = i <= state.currentDay ? getDayPoints(i) : null;
+    if (total !== null) totalPts += total;
+
+    const twistStr = [];
+    if (state.days[i].ghost) twistStr.push('👻 Ghost -5');
+    if (state.days[i].flameMonster) twistStr.push('🐲 Flame -3');
+    if (state.days[i].comebackKing) twistStr.push('⚡ CK +20');
+    if (state.days[i].luckyGrinder) twistStr.push('🍀 Lucky +10');
+    if (h > 0 && h < 7) twistStr.push('⚠️ -7 penalty');
+
+    const status = i > state.currentDay ? '—' : h >= 7 ? '✅' : h > 0 ? '❌' : '—';
+    const isCurrent = i === state.currentDay;
+    rows += `<tr ${isCurrent?'class="today-row"':''}>
+      <td style="font-family:var(--font-display);font-size:12px">${DAYS[i]}</td>
+      <td style="font-family:var(--font-display);color:var(--accent)">${i<=state.currentDay ? h.toFixed(1)+'h' : '—'}</td>
+      <td class="${base!==null?(base>0?'pts-positive':'pts-negative'):''}">${base!==null?base:'—'}</td>
+      <td style="font-size:10px;color:var(--text2)">${twistStr.join(', ') || '—'}</td>
+      <td class="${total!==null?(total>=0?'pts-positive':'pts-negative'):''}" style="font-size:14px">${total!==null?total:'—'}</td>
+      <td>${status}</td>
+    </tr>`;
+  }
+  body.innerHTML = rows;
+
+  const net = totalPts + stats.handicap;
+  foot.innerHTML = `<tr>
+    <td colspan="4" style="font-family:var(--font-display);font-size:11px;color:var(--text2);letter-spacing:2px;padding-top:8px">TOTAL (handicap: ${stats.handicap})</td>
+    <td style="font-family:var(--font-display);font-size:16px;color:var(--accent)" class="pts-positive">${net}</td>
+    <td></td>
+  </tr>`;
+
+  document.getElementById('logTotalPts').textContent = `${totalPts} RAW PTS`;
+  document.getElementById('logHandicap').textContent = `HANDICAP: ${stats.handicap}pts`;
+}
+
+// ============================================================
+//  TWIST PANEL
+// ============================================================
+const TWISTS = [
+  { id: 'ghost', name: 'BACKLOG GHOST', icon: '👻', effect: '-5pts', desc: 'You had lowest study time today', color: 'var(--text2)' },
+  { id: 'flameMonster', name: 'FLAME MONSTER', icon: '🐲', effect: '-3pts', desc: 'Someone hit 16h+ today', color: 'var(--danger)' },
+  { id: 'luckyGrinder', name: 'LUCKY GRINDER', icon: '🍀', effect: '+10pts', desc: 'Sunday lottery winner (60h+)', color: 'var(--success)' },
+];
+
+function renderTwistPanel() {
+  const panel = document.getElementById('twistPanel');
+  let html = '';
+  for (const t of TWISTS) {
+    const on = state.days[state.currentDay][t.id];
+    html += `<div class="twist-row" onclick="toggleTwist('${t.id}')">
+      <div class="twist-toggle ${on?'on':''}"></div>
+      <span style="font-size:20px">${t.icon}</span>
+      <div style="flex:1">
+        <div class="twist-name">${t.name}</div>
+        <div style="font-size:10px;color:var(--text2)">${t.desc}</div>
+      </div>
+      <div class="twist-effect" style="color:${on?(t.effect.startsWith('+')? 'var(--success)':'var(--danger)'):'var(--text2)'}">${t.effect}</div>
+    </div>`;
+  }
+  panel.innerHTML = html;
+
+  // Summary
+  let summary = `<strong style="color:var(--accent);font-family:var(--font-display);font-size:11px;letter-spacing:2px">TWIST EFFECT TODAY: </strong>`;
+  let twistPts = 0;
+  if (state.days[state.currentDay].ghost) twistPts -= 5;
+  if (state.days[state.currentDay].flameMonster) twistPts -= 3;
+  if (state.days[state.currentDay].luckyGrinder) twistPts += 10;
+  summary += `<span style="color:${twistPts>=0?'var(--success)':'var(--danger)'}; font-family:var(--font-display)">${twistPts >= 0 ? '+' : ''}${twistPts} pts</span>`;
+  document.getElementById('twistSummary').innerHTML = summary;
+}
+
+function toggleTwist(id) {
+  state.days[state.currentDay][id] = !state.days[state.currentDay][id];
+  saveState();
+  updateUI();
+}
+
+// ============================================================
+//  HANDICAP
+// ============================================================
+function calcHandicap() {
+  state.handicapHours = parseFloat(document.getElementById('handicapHours').value) || 0;
+  updateHandicapDisplay();
+  saveState();
+  updateUI();
+}
+
+function updateHandicapDisplay() {
+  const h = state.handicapHours;
+  const p = getHandicap(h);
+  document.getElementById('handicapVal').textContent = p + 'pts';
+}
+
+// ============================================================
+//  CLOCK RENDERING
+// ============================================================
+function setClockType(type) {
+  state.clockType = type;
+  document.querySelectorAll('.clock-type-tabs .tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderClock();
+  saveState();
+}
+
+function renderClock() {
+  const display = document.getElementById('clockDisplay');
+  const now = new Date();
+  const type = state.clockType;
+
+  if (type === 'flip') renderFlipClock(display, now);
+  else if (type === 'digital') renderDigitalClock(display, now);
+  else if (type === 'analog') renderAnalogClock(display, now);
+  else if (type === 'binary') renderBinaryClock(display, now);
+  else if (type === 'word') renderWordClock(display, now);
+  else if (type === 'matrix') renderMatrixClock(display, now);
+}
+
+function renderFlipClock(el, now) {
+  const h = pad(now.getHours()), m = pad(now.getMinutes()), s = pad(now.getSeconds());
+  const digits = { h1: h[0], h2: h[1], m1: m[0], m2: m[1], s1: s[0], s2: s[1] };
+  let html = `<div class="flip-clock">
+    <div class="flip-group">
+      ${flipDigit('h1', digits.h1)} ${flipDigit('h2', digits.h2)}
+    </div>
+    <div class="flip-sep">:</div>
+    <div class="flip-group">
+      ${flipDigit('m1', digits.m1)} ${flipDigit('m2', digits.m2)}
+    </div>
+    <div class="flip-sep">:</div>
+    <div class="flip-group">
+      ${flipDigit('s1', digits.s1)} ${flipDigit('s2', digits.s2)}
+    </div>
+  </div>`;
+  if (el.innerHTML !== html) el.innerHTML = html;
+  // Trigger flip animation for changed digits
+  for (const [k, v] of Object.entries(digits)) {
+    if (state.prevDigits[k] !== v) {
+      const d = document.getElementById('fd-' + k);
+      if (d) { d.classList.remove('flipping'); void d.offsetWidth; d.classList.add('flipping'); if (state.soundEnabled && k.endsWith('2')) playFlipSound(); }
+    }
+  }
+  state.prevDigits = digits;
+}
+
+function flipDigit(id, val) {
+  return `<div class="flip-digit" id="fd-${id}">${val}</div>`;
+}
+
+function renderDigitalClock(el, now) {
+  const t = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  const date = now.toDateString().toUpperCase();
+  el.innerHTML = `<div class="digital-clock">${t}<div class="digital-sub">${date}</div></div>`;
+}
+
+function renderAnalogClock(el, now) {
+  const s = now.getSeconds(), m = now.getMinutes(), h = now.getHours() % 12;
+  const sDeg = s * 6;
+  const mDeg = m * 6 + s * 0.1;
+  const hDeg = h * 30 + m * 0.5;
+
+  el.innerHTML = `<div class="analog-wrap">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="96" fill="var(--surface2)" stroke="var(--border)" stroke-width="2"/>
+      ${[...Array(12)].map((_,i) => {
+        const a = i * 30 * Math.PI / 180;
+        const r1 = 82, r2 = 92;
+        return `<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}"
+          x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}"
+          stroke="var(--text2)" stroke-width="2"/>`;
+      }).join('')}
+      ${[...Array(60)].map((_,i) => {
+        if (i%5===0) return '';
+        const a = i * 6 * Math.PI / 180;
+        return `<line x1="${100+86*Math.sin(a)}" y1="${100-86*Math.cos(a)}"
+          x2="${100+92*Math.sin(a)}" y2="${100-92*Math.cos(a)}"
+          stroke="var(--border)" stroke-width="1"/>`;
+      }).join('')}
+      <!-- Hour hand -->
+      <line x1="100" y1="100" x2="${100+50*Math.sin(hDeg*Math.PI/180)}" y2="${100-50*Math.cos(hDeg*Math.PI/180)}"
+        stroke="var(--text)" stroke-width="4" stroke-linecap="round"/>
+      <!-- Minute hand -->
+      <line x1="100" y1="100" x2="${100+70*Math.sin(mDeg*Math.PI/180)}" y2="${100-70*Math.cos(mDeg*Math.PI/180)}"
+        stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+      <!-- Second hand -->
+      <line x1="100" y1="100" x2="${100+80*Math.sin(sDeg*Math.PI/180)}" y2="${100-80*Math.cos(sDeg*Math.PI/180)}"
+        stroke="var(--accent2)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="100" y1="100" x2="${100-20*Math.sin(sDeg*Math.PI/180)}" y2="${100+20*Math.cos(sDeg*Math.PI/180)}"
+        stroke="var(--accent2)" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="5" fill="var(--accent2)"/>
+      <circle cx="100" cy="100" r="2" fill="var(--bg)"/>
+    </svg>
+  </div>`;
+}
+
+function renderBinaryClock(el, now) {
+  const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  function row(val, bits, label) {
+    const b = val.toString(2).padStart(bits, '0');
+    return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+      <div class="binary-label">${label}</div>
+      <div class="binary-row">${b.split('').map(bit => `<div class="binary-bit ${bit==='1'?'on':''}"></div>`).join('')}</div>
+      <div class="binary-label">${val}</div>
+    </div>`;
+  }
+  el.innerHTML = `<div class="binary-clock">
+    <div style="font-family:var(--font-display);font-size:11px;color:var(--text2);letter-spacing:3px;margin-bottom:8px">BINARY CLOCK</div>
+    <div style="display:flex;gap:20px;align-items:center">
+      ${row(h,5,'HH')} ${row(m,6,'MM')} ${row(s,6,'SS')}
+    </div>
+    <div style="font-family:var(--font-display);font-size:20px;color:var(--accent);letter-spacing:4px;margin-top:12px;text-shadow:var(--glow)">
+      ${pad(h)}:${pad(m)}:${pad(s)}
+    </div>
+  </div>`;
+}
+
+function renderWordClock(el, now) {
+  const h = now.getHours(), m = now.getMinutes();
+  const words = [
+    'IT','IS','A','QUARTER','TWENTY','FIVE','HALF',
+    'TEN','TO','PAST','ONE','TWO','THREE','FOUR',
+    'FIVE','SIX','SEVEN','EIGHT','NINE','TEN',
+    'ELEVEN','TWELVE','O\'CLOCK'
+  ];
+  const lit = new Set();
+  lit.add('IT'); lit.add('IS');
+  const mins = m;
+  if (mins === 0) { lit.add('O\'CLOCK'); }
+  else if (mins === 5) { lit.add('FIVE'); lit.add('PAST'); }
+  else if (mins === 10) { lit.add('TEN'); lit.add('PAST'); }
+  else if (mins === 15) { lit.add('QUARTER'); lit.add('PAST'); }
+  else if (mins === 20) { lit.add('TWENTY'); lit.add('PAST'); }
+  else if (mins === 25) { lit.add('TWENTY'); lit.add('FIVE'); lit.add('PAST'); }
+  else if (mins === 30) { lit.add('HALF'); lit.add('PAST'); }
+  else if (mins === 35) { lit.add('TWENTY'); lit.add('FIVE'); lit.add('TO'); }
+  else if (mins === 40) { lit.add('TWENTY'); lit.add('TO'); }
+  else if (mins === 45) { lit.add('QUARTER'); lit.add('TO'); }
+  else if (mins === 50) { lit.add('TEN'); lit.add('TO'); }
+  else if (mins === 55) { lit.add('FIVE'); lit.add('TO'); }
+
+  const hDisplay = (mins >= 35 ? (h + 1) % 24 : h) % 12;
+  const hWords = ['TWELVE','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE'];
+  lit.add(hWords[hDisplay]);
+
+  el.innerHTML = `<div class="word-clock">${words.map(w =>
+    `<span class="wc-word ${lit.has(w)?'lit':''}">${w} </span>`
+  ).join('')}</div>`;
+}
+
+function renderMatrixClock(el, now) {
+  const t = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  const chars = '01アイウエオカキクケコサシスセソタチツテト';
+  const rain = Array.from({length:3}, () =>
+    Array.from({length:20}, () => chars[Math.floor(Math.random()*chars.length)]).join(' ')
+  ).join('\n');
+  el.innerHTML = `<div class="matrix-wrap">
+    <div class="matrix-rain">${rain}</div>
+    <div class="matrix-time">${t}</div>
+    <div class="matrix-rain">${Array.from({length:2}, () =>
+      Array.from({length:20}, () => chars[Math.floor(Math.random()*chars.length)]).join(' ')
+    ).join('\n')}</div>
+  </div>`;
+}
+
+// ============================================================
+//  THEME SYSTEM
+// ============================================================
+function buildThemePicker() {
+  const grid = document.getElementById('themeGrid');
+  grid.innerHTML = THEMES.map(t => `
+    <div class="theme-swatch ${state.theme === t.id ? 'active' : ''}"
+      style="background:${t.bg};border-color:${t.a}"
+      onclick="setTheme('${t.id}')"
+      title="${t.label}">
+      <div style="width:100%;height:60%;background:${t.a};opacity:0.5"></div>
+      <div style="width:100%;height:40%;background:${t.b};opacity:0.5"></div>
+      <span>${t.label}</span>
+    </div>
+  `).join('');
+}
+
+function setTheme(id) {
+  state.theme = id;
+  document.body.dataset.theme = id;
+  buildThemePicker();
+  saveState();
+}
+
+function toggleThemePicker() {
+  document.getElementById('themeGrid').classList.toggle('open');
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.theme-picker-wrap')) {
+    document.getElementById('themeGrid').classList.remove('open');
+  }
+});
+
+// ============================================================
+//  DARK/LIGHT MODE
+// ============================================================
+function toggleMode() {
+  document.body.classList.toggle('light-mode');
+}
+
+// ============================================================
+//  POMODORO
+// ============================================================
+function setPomoMode(el) {
+  document.querySelectorAll('.pomo-mode').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  const isCustom = el.id === 'customPomoBtn';
+  document.getElementById('customPomoFields').classList.toggle('show', isCustom);
+  state.pomoCustom = isCustom;
+  if (!isCustom) {
+    state.pomoFocusMin = parseInt(el.dataset.focus);
+    state.pomoBreakMin = parseInt(el.dataset.break);
+  } else {
+    state.pomoFocusMin = parseInt(document.getElementById('customFocus').value) || 45;
+    state.pomoBreakMin = parseInt(document.getElementById('customBreak').value) || 10;
+  }
+  resetPomo();
+}
+
+function startPomo() {
+  if (state.pomoCustom) {
+    state.pomoFocusMin = parseInt(document.getElementById('customFocus').value) || 45;
+    state.pomoBreakMin = parseInt(document.getElementById('customBreak').value) || 10;
+  }
+  if (state.pomoPaused) {
+    state.pomoPaused = false;
+  } else {
+    state.pomoPhase = 'focus';
+    state.pomoTimeLeft = state.pomoFocusMin * 60;
+    state.pomoTotalTime = state.pomoFocusMin * 60;
+  }
+  state.pomoRunning = true;
+  document.getElementById('pomoStartBtn').style.display = 'none';
+  document.getElementById('pomoPauseBtn').style.display = '';
+  state.pomoInterval = setInterval(tickPomo, 1000);
+  updatePomoDisplay();
+}
+
+function pausePomo() {
+  clearInterval(state.pomoInterval);
+  state.pomoPaused = true;
+  state.pomoRunning = false;
+  document.getElementById('pomoStartBtn').style.display = '';
+  document.getElementById('pomoPauseBtn').style.display = 'none';
+}
+
+function resetPomo() {
+  clearInterval(state.pomoInterval);
+  state.pomoRunning = false;
+  state.pomoPaused = false;
+  state.pomoPhase = 'focus';
+  state.pomoTimeLeft = state.pomoFocusMin * 60;
+  state.pomoTotalTime = state.pomoFocusMin * 60;
+  document.getElementById('pomoStartBtn').style.display = '';
+  document.getElementById('pomoPauseBtn').style.display = 'none';
+  updatePomoDisplay();
+}
+
+function skipPomo() {
+  clearInterval(state.pomoInterval);
+  if (state.pomoPhase === 'focus') {
+    state.pomoSessions++;
+    state.pomoPhase = 'break';
+    state.pomoTimeLeft = state.pomoBreakMin * 60;
+    state.pomoTotalTime = state.pomoBreakMin * 60;
+  } else {
+    state.pomoPhase = 'focus';
+    state.pomoTimeLeft = state.pomoFocusMin * 60;
+    state.pomoTotalTime = state.pomoFocusMin * 60;
+  }
+  if (state.pomoRunning) {
+    state.pomoInterval = setInterval(tickPomo, 1000);
+  }
+  updatePomoDisplay();
+}
+
+function tickPomo() {
+  if (state.pomoTimeLeft <= 0) {
+    clearInterval(state.pomoInterval);
+    playSound('alarm');
+    if (state.pomoPhase === 'focus') {
+      state.pomoSessions++;
+      state.pomoPhase = 'break';
+      state.pomoTimeLeft = state.pomoBreakMin * 60;
+      state.pomoTotalTime = state.pomoBreakMin * 60;
+      showNotif('🍅 FOCUS DONE!', `Take a ${state.pomoBreakMin}min break!`);
+    } else {
+      state.pomoPhase = 'focus';
+      state.pomoTimeLeft = state.pomoFocusMin * 60;
+      state.pomoTotalTime = state.pomoFocusMin * 60;
+      showNotif('⚡ BREAK OVER!', 'Back to grinding!');
+    }
+    if (state.pomoRunning) {
+      state.pomoInterval = setInterval(tickPomo, 1000);
+    }
+  } else {
+    state.pomoTimeLeft--;
+  }
+  updatePomoDisplay();
+}
+
+function updatePomoDisplay() {
+  const m = Math.floor(state.pomoTimeLeft / 60);
+  const s = state.pomoTimeLeft % 60;
+  document.getElementById('pomoTimer').textContent = `${pad(m)}:${pad(s)}`;
+  document.getElementById('pomoPhase').textContent = state.pomoPhase === 'focus' ? '🔥 FOCUS — GRIND!' : '☕ BREAK TIME';
+  const pct = (state.pomoTimeLeft / state.pomoTotalTime) * 100;
+  document.getElementById('pomoProgFill').style.width = pct + '%';
+  document.getElementById('pomoSessions').textContent = state.pomoSessions;
+  const tomatoes = '🍅'.repeat(Math.min(state.pomoSessions % 4 || 4, 4));
+  document.getElementById('pomoCount').textContent = tomatoes;
+}
+
+// ============================================================
+//  EXPORT
+// ============================================================
+function generateExport() {
+  const stats = getWeekStats();
+  let text = `╔═══════════════════════════════════════╗
+║    BACKLOG EXPRESS — WEEKLY REPORT    ║
+╚═══════════════════════════════════════╝
+
+WEEK: ${new Date().toDateString()}
+PLAYER HANDICAP: ${stats.handicap}pts (Last week: ${state.handicapHours}h)
+
+━━━━━━━ DAILY BREAKDOWN ━━━━━━━
+`;
+  let totalRaw = 0;
+  for (let i = 0; i <= state.currentDay; i++) {
+    const h = state.days[i].hours + state.days[i].manualHours;
+    const pts = getDayPoints(i);
+    totalRaw += pts;
+    const twists = [];
+    if (state.days[i].ghost) twists.push('Ghost(-5)');
+    if (state.days[i].flameMonster) twists.push('Flame(-3)');
+    if (state.days[i].comebackKing) twists.push('ComebackKing(+20)');
+    if (state.days[i].luckyGrinder) twists.push('LuckyGrinder(+10)');
+    text += `${DAYS[i]}: ${hms(h)} → ${pts}pts ${twists.length ? '[' + twists.join(', ') + ']' : ''}\n`;
+  }
+  text += `
+━━━━━━━ TOTALS ━━━━━━━
+Total Hours: ${hmNoSec(stats.totalHours)}
+Raw Points: ${totalRaw}pts
+Handicap: ${stats.handicap}pts
+NET POINTS: ${totalRaw + stats.handicap}pts
+Qualified (60h): ${stats.totalHours >= 60 ? '✅ YES' : '❌ NO'}
+Fail Days: ${stats.failDays}/3
+Streak: ${stats.streak} days
+Comeback Jump: ${stats.comebackMax > 0 ? '+' + stats.comebackMax.toFixed(1) + 'h (' + DAYS[stats.comebackDayA] + '→' + DAYS[stats.comebackDayB] + ')' : 'N/A'}
+No-Life Mode: ${stats.noLife ? '🔥 YES' : 'Not yet'}
+
+Generated by BACKLOG EXPRESS Tracker`;
+
+  document.getElementById('exportBox').textContent = text;
+  showNotif('📤 EXPORT READY', 'Click COPY to copy to clipboard');
+}
+
+function copyExport() {
+  const text = document.getElementById('exportBox').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    showNotif('✅ COPIED!', 'Stats copied to clipboard — paste in group!');
+  }).catch(() => {
+    showNotif('⚠️ SELECT & COPY', 'Please manually select and copy the text above');
+  });
+}
+
+function exportStats() {
+  generateExport();
+  showMainTab('export');
+  document.querySelector('.nav-tab[onclick*="export"]').click();
+}
+
+// ============================================================
+//  NAVIGATION TABS
+// ============================================================
+function showMainTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelector(`.nav-tab[onclick*="${id}"]`).classList.add('active');
+}
+
+// ============================================================
+//  SOUND
+// ============================================================
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playSound(type) {
+  if (!state.soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    if (type === 'start') { osc.frequency.setValueAtTime(523, ctx.currentTime); osc.frequency.setValueAtTime(659, ctx.currentTime+0.1); gain.gain.setValueAtTime(0.15, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.3); osc.start(); osc.stop(ctx.currentTime+0.3); }
+    else if (type === 'stop') { osc.frequency.setValueAtTime(440, ctx.currentTime); osc.frequency.setValueAtTime(330, ctx.currentTime+0.15); gain.gain.setValueAtTime(0.15, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.4); osc.start(); osc.stop(ctx.currentTime+0.4); }
+    else if (type === 'warn') { osc.type='sawtooth'; osc.frequency.setValueAtTime(880, ctx.currentTime); gain.gain.setValueAtTime(0.1, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.5); osc.start(); osc.stop(ctx.currentTime+0.5); }
+    else if (type === 'milestone') { [523,659,784,1047].forEach((f,i) => { const o2=ctx.createOscillator(); const g2=ctx.createGain(); o2.connect(g2); g2.connect(ctx.destination); o2.frequency.value=f; g2.gain.setValueAtTime(0.2, ctx.currentTime+i*0.12); g2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+i*0.12+0.2); o2.start(ctx.currentTime+i*0.12); o2.stop(ctx.currentTime+i*0.12+0.2); }); }
+    else if (type === 'alarm') { osc.type='square'; osc.frequency.setValueAtTime(440, ctx.currentTime); osc.frequency.setValueAtTime(880, ctx.currentTime+0.2); gain.gain.setValueAtTime(0.12, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.5); osc.start(); osc.stop(ctx.currentTime+0.5); }
+  } catch(e) {}
+}
+
+let flipSoundThrottle = 0;
+function playFlipSound() {
+  if (!state.soundEnabled) return;
+  const now = Date.now();
+  if (now - flipSoundThrottle < 900) return;
+  flipSoundThrottle = now;
+  try {
+    const ctx = getAudioCtx();
+    const buf = ctx.createBuffer(1, ctx.sampleRate*0.05, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i=0; i<data.length; i++) data[i] = (Math.random()*2-1) * (1 - i/data.length) * 0.4;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(ctx.destination);
+    src.start();
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.soundEnabled = !state.soundEnabled;
+  document.getElementById('soundBtn').textContent = state.soundEnabled ? '🔊' : '🔇';
+  saveState();
+}
+
+// ============================================================
+//  NOTIFICATIONS
+// ============================================================
+let notifTimeout;
+function showNotif(title, msg) {
+  const n = document.getElementById('notif');
+  document.getElementById('notif-title').textContent = title;
+  document.getElementById('notif-msg').textContent = msg;
+  n.classList.add('show');
+  clearTimeout(notifTimeout);
+  notifTimeout = setTimeout(() => n.classList.remove('show'), 3500);
+}
+
+let badgeTimeout;
+function showBadge(icon, name, desc) {
+  const b = document.getElementById('badge-flash');
+  document.getElementById('badge-icon').textContent = icon;
+  document.getElementById('badge-name').textContent = name;
+  document.getElementById('badge-desc').textContent = desc;
+  b.classList.add('show');
+  clearTimeout(badgeTimeout);
+  badgeTimeout = setTimeout(() => b.classList.remove('show'), 3000);
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+function detectCurrentDay() {
+  const dow = new Date().getDay(); // 0=Sun, 1=Mon...6=Sat
+  if (dow === 0) state.currentDay = 5; // Sunday -> treat as Sat for display
+  else state.currentDay = Math.max(0, Math.min(5, dow - 1));
+}
+
+function init() {
+  loadState();
+  detectCurrentDay();
+  document.body.dataset.theme = state.theme;
+  if (state.soundEnabled === false) document.getElementById('soundBtn').textContent = '🔇';
+  document.getElementById('handicapHours').value = state.handicapHours;
+
+  buildThemePicker();
+  updateUI();
+  updatePomoDisplay();
+
+  // Clock tick
+  renderClock();
+  state.clockInterval = setInterval(renderClock, 1000);
+
+  // Auto-save every 30s
+  setInterval(saveState, 30000);
+
+  // Welcome
+  setTimeout(() => showNotif('🎮 BACKLOG EXPRESS', 'Your grind tracker is ready. Hunt the backlog.'), 800);
+}
+
+// Click outside badge to dismiss
+document.getElementById('badge-flash').addEventListener('click', () => {
+  document.getElementById('badge-flash').classList.remove('show');
+});
+
+window.addEventListener('load', init);
+window.addEventListener('beforeunload', saveState);
+</script>
+</body>
+</html>
